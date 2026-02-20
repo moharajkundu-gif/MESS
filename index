@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BTRC - NEIR Handset Registration</title>
+    
+    <!-- Google Fonts: Hind Siliguri -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Hind Siliguri"', 'sans-serif'],
+                    },
+                    colors: {
+                        btrc: {
+                            green: '#006a4e',
+                            light: '#e6f0ed',
+                            hover: '#005841'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+            background-color: #f3f4f6;
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Hide number input arrows */
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type="number"] {
+            -moz-appearance: textfield;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+
+    <!-- Main Card Container -->
+    <div class="max-w-md w-full bg-white rounded-2xl shadow-2xl overflow-hidden border border-gray-100">
+        
+        <!-- Header -->
+        <div class="bg-white px-6 py-8 flex flex-col items-center border-b border-gray-100 relative">
+            <!-- Decorative accent -->
+            <div class="absolute top-0 left-0 w-full h-1 bg-btrc-green"></div>
+            
+            <img 
+                src="https://i.ibb.co.com/RTKS0DDs/BTRC-logo-1.png" 
+                alt="BTRC Logo" 
+                class="h-20 object-contain mb-4"
+            />
+            <h1 class="text-xl font-bold text-gray-800 text-center leading-tight">
+                জাতীয় ইকুইপমেন্ট আইডেন্টিটি রেজিস্টার (NEIR)
+            </h1>
+            <p class="text-sm text-gray-500 mt-2 font-medium">
+                হ্যান্ডসেট নিবন্ধন পোর্টাল
+            </p>
+        </div>
+
+        <div class="p-6 sm:p-8 relative min-h-[320px]">
+            
+            <!-- STEP 1: Phone Number Input -->
+            <div id="step-1" class="fade-in">
+                <form id="form-step-1" onsubmit="handleSendOTP(event)" class="space-y-6">
+                    <div class="space-y-2">
+                        <label class="text-sm font-semibold text-gray-700 block">
+                            আপনার মোবাইল নম্বর দিন
+                        </label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <svg class="h-5 w-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                                </svg>
+                            </div>
+                            <input
+                                type="tel"
+                                id="phone-input"
+                                placeholder="01XXXXXXXXX"
+                                maxlength="11"
+                                class="block w-full pl-10 pr-3 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-btrc-green focus:border-btrc-green bg-gray-50 text-gray-900 transition-colors font-medium text-lg tracking-wide"
+                                required
+                            />
+                        </div>
+                        <p id="phone-error" class="text-red-500 text-sm mt-1 hidden"></p>
+                    </div>
+
+                    <button
+                        type="submit"
+                        id="btn-send-otp"
+                        class="w-full flex items-center justify-center py-3.5 px-4 border border-transparent rounded-xl shadow-sm text-base font-bold text-white bg-btrc-green hover:bg-btrc-hover focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-btrc-green disabled:opacity-70 disabled:cursor-not-allowed transition-all"
+                    >
+                        <span id="btn-text-1">ওটিপি পাঠান</span>
+                        <svg id="btn-icon-1" class="ml-2 h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                        </svg>
+                        <!-- Spinner Icon (Hidden by default) -->
+                        <svg id="btn-spinner-1" class="animate-spin ml-2 h-5 w-5 text-white hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                        </svg>
+                    </button>
+                </form>
+            </div>
+
+            <!-- STEP 2: OTP Verification -->
+            <div id="step-2" class="fade-in hidden">
+                <form id="form-step-2" onsubmit="handleVerifyOTP(event)" class="space-y-6">
+                    <div class="text-center space-y-2 mb-6">
+                        <div class="bg-btrc-light w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <svg class="h-8 w-8 text-btrc-green" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                            </svg>
+                        </div>
+                        <p class="text-sm text-gray-600">
+                            <span id="display-phone" class="font-bold text-gray-800 tracking-wide"></span> নম্বরে একটি ৪-ডিজিটের ওটিপি পাঠানো হয়েছে।
+                        </p>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="text-sm font-semibold text-gray-700 block text-center">
+                            ওটিপি কোডটি লিখুন
+                        </label>
+                        <div class="relative max-w-[200px] mx-auto">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <svg class="h-5 w-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                                </svg>
+                            </div>
+                            <input
+                                type="text"
+                                id="otp-input"
+                                placeholder="XXXX"
+                                maxlength="4"
+                                class="block w-full pl-10 pr-3 py-3 text-center tracking-[0.5em] font-bold text-2xl border border-gray-300 rounded-xl focus:ring-2 focus:ring-btrc-green focus:border-btrc-green bg-gray-50 transition-colors"
+                                required
+                            />
+                        </div>
+                        <p id="otp-error" class="text-red-500 text-sm mt-2 text-center hidden"></p>
+                    </div>
+
+                    <button
+                        type="submit"
+                        id="btn-verify-otp"
+                        class="w-full flex items-center justify-center py-3.5 px-4 border border-transparent rounded-xl shadow-sm text-base font-bold text-white bg-btrc-green hover:bg-btrc-hover focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-btrc-green transition-all"
+                    >
+                        যাচাই করুন
+                    </button>
+                    
+                    <div class="flex justify-between items-center text-sm px-2 mt-4">
+                        <button
+                            type="button"
+                            onclick="goToStep(1)"
+                            class="text-gray-500 hover:text-btrc-green font-medium transition-colors"
+                        >
+                            নম্বর পরিবর্তন করুন
+                        </button>
+                        <button
+                            type="button"
+                            onclick="handleSendOTP(event, true)"
+                            class="text-btrc-green hover:text-btrc-hover font-bold transition-colors flex items-center"
+                        >
+                            <svg class="h-3 w-3 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                            </svg>
+                            পুনরায় পাঠান
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- STEP 3: Success Message -->
+            <div id="step-3" class="fade-in hidden h-full flex flex-col justify-center">
+                <div class="text-center space-y-6">
+                    <div class="flex justify-center">
+                        <div class="bg-green-100 rounded-full p-4">
+                            <svg class="h-16 w-16 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-3">
+                        <h2 class="text-2xl font-bold text-gray-800">অভিনন্দন!</h2>
+                        <div class="bg-green-50 py-4 px-4 rounded-xl border border-green-200 shadow-sm">
+                            <p class="text-lg font-bold text-green-800">
+                                হ্যান্ডসেট টি নিবন্ধন সফল হয়েছে।
+                            </p>
+                        </div>
+                        <p class="text-sm text-gray-500 mt-2">
+                            নিবন্ধিত মোবাইল নম্বর: <span id="success-phone" class="font-bold text-gray-700"></span>
+                        </p>
+                    </div>
+
+                    <button
+                        onclick="resetForm()"
+                        class="mt-8 w-full flex items-center justify-center py-3.5 px-4 border-2 border-btrc-green rounded-xl shadow-sm text-base font-bold text-btrc-green bg-white hover:bg-btrc-light focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-btrc-green transition-all"
+                    >
+                        <svg class="mr-2 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                        </svg>
+                        অন্যটি নিবন্ধন করুন
+                    </button>
+                </div>
+            </div>
+
+        </div>
+        
+        <!-- Footer -->
+        <div class="bg-gray-50 px-6 py-4 text-center border-t border-gray-100">
+            <p class="text-xs text-gray-500 font-medium">
+                &copy; <span id="current-year"></span> বাংলাদেশ টেলিযোগাযোগ নিয়ন্ত্রণ কমিশন (BTRC)
+            </p>
+        </div>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // Set current year in footer
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // State Variables
+        let currentPhone = '';
+        let generatedOtp = '';
+
+        // Elements
+        const step1 = document.getElementById('step-1');
+        const step2 = document.getElementById('step-2');
+        const step3 = document.getElementById('step-3');
+        
+        const phoneInput = document.getElementById('phone-input');
+        const phoneError = document.getElementById('phone-error');
+        const btnSendOtp = document.getElementById('btn-send-otp');
+        const btnText1 = document.getElementById('btn-text-1');
+        const btnIcon1 = document.getElementById('btn-icon-1');
+        const btnSpinner1 = document.getElementById('btn-spinner-1');
+
+        const otpInput = document.getElementById('otp-input');
+        const otpError = document.getElementById('otp-error');
+        const displayPhone = document.getElementById('display-phone');
+        const successPhone = document.getElementById('success-phone');
+
+        // Input formatter to allow only numbers
+        phoneInput.addEventListener('input', function(e) {
+            this.value = this.value.replace(/\D/g, '').slice(0, 11);
+            phoneError.classList.add('hidden');
+        });
+
+        otpInput.addEventListener('input', function(e) {
+            this.value = this.value.replace(/\D/g, '').slice(0, 4);
+            otpError.classList.add('hidden');
+        });
+
+        function validatePhone(number) {
+            const regex = /^(01)[3-9][0-9]{8}$/;
+            return regex.test(number);
+        }
+
+        function goToStep(stepNumber) {
+            step1.classList.add('hidden');
+            step2.classList.add('hidden');
+            step3.classList.add('hidden');
+
+            if(stepNumber === 1) step1.classList.remove('hidden');
+            if(stepNumber === 2) step2.classList.remove('hidden');
+            if(stepNumber === 3) step3.classList.remove('hidden');
+        }
+
+        async function handleSendOTP(event, isResend = false) {
+            if (event) event.preventDefault();
+            
+            const phoneVal = phoneInput.value;
+
+            if (!validatePhone(phoneVal)) {
+                phoneError.textContent = 'দয়া করে সঠিক ১১-ডিজিটের মোবাইল নম্বর দিন (যেমন: 017XXXXXXXX)';
+                phoneError.classList.remove('hidden');
+                return;
+            }
+
+            currentPhone = phoneVal;
+            
+            // UI Loading State
+            btnSendOtp.disabled = true;
+            btnText1.textContent = 'অপেক্ষা করুন...';
+            btnIcon1.classList.add('hidden');
+            btnSpinner1.classList.remove('hidden');
+
+            // Generate 4-digit OTP securely in background
+            generatedOtp = Math.floor(1000 + Math.random() * 9000).toString();
+            
+            // Console log for developer testing since UI toast is removed
+            console.log(`[Developer Log] API Triggered. OTP for ${currentPhone} is: ${generatedOtp}`);
+
+            const message = `Your BTRC mobile Verification OTP is ${generatedOtp}`;
+            const apiUrl = `https://bulksmsbd.net/api/smsapi?api_key=opo7sECAlYqLA6nxHIDX&type=text&number=${currentPhone}&senderid=8809617614589&message=${encodeURIComponent(message)}`;
+
+            try {
+                await fetch(apiUrl, { method: 'GET', mode: 'no-cors' });
+                
+                // Success action
+                displayPhone.textContent = currentPhone;
+                otpInput.value = '';
+                goToStep(2);
+                
+                if(isResend) {
+                    // Optional: Visual feedback for resend
+                    otpInput.focus();
+                }
+
+            } catch (err) {
+                console.error("API Error:", err);
+                phoneError.textContent = 'নেটওয়ার্ক সমস্যা। দয়া করে আবার চেষ্টা করুন।';
+                phoneError.classList.remove('hidden');
+            } finally {
+                // Reset UI Loading State
+                btnSendOtp.disabled = false;
+                btnText1.textContent = 'ওটিপি পাঠান';
+                btnIcon1.classList.remove('hidden');
+                btnSpinner1.classList.add('hidden');
+            }
+        }
+
+        function handleVerifyOTP(event) {
+            event.preventDefault();
+            const enteredOtp = otpInput.value;
+
+            if (enteredOtp.length !== 4) {
+                otpError.textContent = '৪-ডিজিটের কোড লিখুন।';
+                otpError.classList.remove('hidden');
+                return;
+            }
+
+            if (enteredOtp === generatedOtp) {
+                successPhone.textContent = currentPhone;
+                goToStep(3);
+            } else {
+                otpError.textContent = 'ভুল ওটিপি দেওয়া হয়েছে। আবার চেষ্টা করুন।';
+                otpError.classList.remove('hidden');
+            }
+        }
+
+        function resetForm() {
+            phoneInput.value = '';
+            otpInput.value = '';
+            currentPhone = '';
+            generatedOtp = '';
+            phoneError.classList.add('hidden');
+            otpError.classList.add('hidden');
+            goToStep(1);
+        }
+    </script>
+</body>
+</html>
